@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mi Rutina — Lucas</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  border-bottom: 1px solid #222;
+  background: #0f0f0f;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-btn {
+  flex: 1;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-btn.active { color: #3b82f6; border-bottom-color: #3b82f6; }
+
+/* PAGES */
+.page { display: none; padding: 20px 16px; }
+.page.active { display: block; }
+
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.subtitle { font-size: 13px; color: #888; margin-bottom: 20px; }
+
+.section-title {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #555; margin: 20px 0 8px;
+}
+
+.block {
+  background: #1a1a1a; border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 8px; display: flex; align-items: flex-start;
+  gap: 12px; border-left: 3px solid transparent;
+}
+.block.manana { border-left-color: #f59e0b; }
+.block.trabajo { border-left-color: #3b82f6; }
+.block.tarde { border-left-color: #8b5cf6; }
+.block.noche { border-left-color: #10b981; }
+.hora { font-size: 10px; font-weight: 700; color: #666; min-width: 50px; padding-top: 2px; }
+.emoji { font-size: 17px; min-width: 24px; text-align: center; }
+.texto { font-size: 14px; color: #ddd; line-height: 1.4; }
+
+.ancla {
+  background: #0d1f17; border: 1px solid #10b981;
+  border-radius: 12px; padding: 14px; margin-top: 20px;
+}
+.ancla h3 { font-size: 14px; font-weight: 700; color: #10b981; margin-bottom: 6px; }
+.ancla p { font-size: 13px; color: #aaa; line-height: 1.5; }
+
+/* TAREAS */
+.fecha-hoy {
+  font-size: 13px; color: #888; margin-bottom: 16px;
+}
+.tarea-box {
+  background: #1a1a1a; border-radius: 12px; padding: 16px; margin-bottom: 12px;
+}
+.tarea-box h3 { font-size: 14px; font-weight: 700; color: #3b82f6; margin-bottom: 12px; }
+.tarea-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.tarea-num {
+  width: 24px; height: 24px; border-radius: 50%; background: #3b82f6;
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.tarea-input {
+  flex: 1; background: #0f0f0f; border: 1px solid #2a2a2a;
+  border-radius: 8px; padding: 8px 10px; color: #fff;
+  font-size: 14px; outline: none; font-family: inherit;
+}
+.tarea-input:focus { border-color: #3b82f6; }
+.tarea-input::placeholder { color: #444; }
+.btn-guardar {
+  width: 100%; margin-top: 8px; padding: 13px; background: #3b82f6;
+  color: #fff; border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn-guardar:active { opacity: 0.8; }
+.status { text-align: center; font-size: 13px; color: #10b981; margin-top: 8px; min-height: 20px; }
+
+/* HISTORIAL */
+.historial-item {
+  background: #1a1a1a; border-radius: 12px; padding: 14px; margin-bottom: 10px;
+}
+.historial-fecha { font-size: 12px; color: #3b82f6; font-weight: 700; margin-bottom: 8px; }
+.historial-tarea {
+  font-size: 14px; color: #ccc; padding: 4px 0;
+  border-bottom: 1px solid #222; display: flex; align-items: center; gap: 8px;
+}
+.historial-tarea:last-child { border-bottom: none; }
+.check { color: #10b981; font-size: 16px; }
+.empty-state { text-align: center; color: #444; font-size: 14px; padding: 40px 0; }
+
+.loading { text-align: center; color: #555; font-size: 14px; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPage('rutina')">📅 Rutina</button>
+  <button class="nav-btn" onclick="showPage('tareas')">✅ Tareas</button>
+  <button class="nav-btn" onclick="showPage('historial')">📋 Historial</button>
+</div>
+
+<!-- RUTINA -->
+<div class="page active" id="page-rutina">
+  <h1>🗓 Mi Rutina</h1>
+  <p class="subtitle">Lento pero seguro — un escalón por día</p>
+
+  <div class="section-title">☀️ Mañana</div>
+  <div class="block manana"><span class="hora">9:30</span><span class="emoji">⏰</span><span class="texto">Despertar. Sin celular 15 minutos</span></div>
+  <div class="block manana"><span class="hora">9:30–10:00</span><span class="emoji">🥤</span><span class="texto">Lavarte, agua y desayunar</span></div>
+  <div class="block manana"><span class="hora">10:00–10:30</span><span class="emoji">🏃</span><span class="texto">Salir a caminar o correr — <strong>no la saltes</strong></span></div>
+
+  <div class="section-title">💻 Trabajo</div>
+  <div class="block trabajo"><span class="hora">11:00–13:00</span><span class="emoji">🎯</span><span class="texto">Primer bloque — tarea más importante</span></div>
+  <div class="block trabajo"><span class="hora">13:00–14:00</span><span class="emoji">🍽</span><span class="texto">Almuerzo — descanso real, sin culpa</span></div>
+  <div class="block trabajo"><span class="hora">14:00–16:00</span><span class="emoji">💡</span><span class="texto">Segundo bloque — segunda tarea</span></div>
+  <div class="block trabajo"><span class="hora">16:00–16:30</span><span class="emoji">🌿</span><span class="texto">Pausa — aire fresco</span></div>
+
+  <div class="section-title">🌆 Tarde</div>
+  <div class="block tarde"><span class="hora">16:30–18:30</span><span class="emoji">⚡</span><span class="texto">Tercer bloque si tenés energía</span></div>
+
+  <div class="section-title">🌙 Noche</div>
+  <div class="block noche"><span class="hora">21:00</span><span class="emoji">🍽</span><span class="texto">Cenar</span></div>
+  <div class="block noche"><span class="hora">22:00</span><span class="emoji">📵</span><span class="texto">Sin pantallas fuertes</span></div>
+  <div class="block noche"><span class="hora">23:30</span><span class="emoji">😴</span><span class="texto">Dormir</span></div>
+
+  <div class="ancla">
+    <h3>🏃 Tu ancla del día</h3>
+    <p>La caminata de la mañana es lo más importante. Cuando el cuerpo se mueve, la mente se aclara.</p>
+  </div>
+</div>
+
+<!-- TAREAS -->
+<div class="page" id="page-tareas">
+  <h1>✅ Tareas de mañana</h1>
+  <p class="fecha-hoy" id="fecha-display"></p>
+
+  <div class="tarea-box">
+    <h3>📋 Mis 3 tareas para mañana</h3>
+    <div class="tarea-row">
+      <div class="tarea-num">1</div>
+      <input class="tarea-input" type="text" placeholder="Tarea más importante..." id="t1">
+    </div>
+    <div class="tarea-row">
+      <div class="tarea-num">2</div>
+      <input class="tarea-input" type="text" placeholder="Segunda tarea..." id="t2">
+    </div>
+    <div class="tarea-row">
+      <div class="tarea-num">3</div>
+      <input class="tarea-input" type="text" placeholder="Tercera tarea..." id="t3">
+    </div>
+    <button class="btn-guardar" onclick="guardarTareas()">Guardar tareas ✓</button>
+    <div class="status" id="status-msg"></div>
+  </div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="page" id="page-historial">
+  <h1>📋 Historial</h1>
+  <p class="subtitle">Tus tareas de cada día</p>
+  <div id="historial-content"><div class="loading">Cargando...</div></div>
+</div>
+
+<script>
+const STORAGE_KEY = 'lucas_rutina_tareas';
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'historial') renderHistorial();
+  if (name === 'tareas') cargarTareasHoy();
+}
+
+function getFechaHoy() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+function getFechaDisplay(fechaStr) {
+  const [y, m, d] = fechaStr.split('-');
+  const dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const fecha = new Date(y, m-1, d);
+  return dias[fecha.getDay()] + ' ' + d + ' ' + meses[m-1] + ' ' + y;
+}
+
+function getHistorial() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch { return {}; }
+}
+
+function cargarTareasHoy() {
+  const hoy = getFechaHoy();
+  document.getElementById('fecha-display').textContent = getFechaDisplay(hoy);
+  const historial = getHistorial();
+  const hoyData = historial[hoy] || {};
+  document.getElementById('t1').value = hoyData.t1 || '';
+  document.getElementById('t2').value = hoyData.t2 || '';
+  document.getElementById('t3').value = hoyData.t3 || '';
+  document.getElementById('status-msg').textContent = '';
+}
+
+function guardarTareas() {
+  const hoy = getFechaHoy();
+  const t1 = document.getElementById('t1').value.trim();
+  const t2 = document.getElementById('t2').value.trim();
+  const t3 = document.getElementById('t3').value.trim();
+
+  if (!t1 && !t2 && !t3) {
+    document.getElementById('status-msg').textContent = 'Escribí al menos una tarea';
+    document.getElementById('status-msg').style.color = '#ef4444';
+    return;
+  }
+
+  const historial = getHistorial();
+  historial[hoy] = { t1, t2, t3, guardado: new Date().toISOString() };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(historial));
+
+  document.getElementById('status-msg').textContent = '✓ Guardado!';
+  document.getElementById('status-msg').style.color = '#10b981';
+  setTimeout(() => { document.getElementById('status-msg').textContent = ''; }, 2000);
+}
+
+function renderHistorial() {
+  const historial = getHistorial();
+  const fechas = Object.keys(historial).sort().reverse();
+  const container = document.getElementById('historial-content');
+
+  if (fechas.length === 0) {
+    container.innerHTML = '<div class="empty-state">Todavía no hay tareas guardadas.<br>¡Empezá hoy!</div>';
+    return;
+  }
+
+  container.innerHTML = fechas.map(fecha => {
+    const d = historial[fecha];
+    const tareas = [d.t1, d.t2, d.t3].filter(Boolean);
+    return `
+      <div class="historial-item">
+        <div class="historial-fecha">${getFechaDisplay(fecha)}</div>
+        ${tareas.map(t => `<div class="historial-tarea"><span class="check">✓</span>${t}</div>`).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+// Init
+cargarTareasHoy();
+</script>
+</body>
+</html>
